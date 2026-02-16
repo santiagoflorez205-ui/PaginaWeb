@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rey de la Calma: El Capibara</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E8F4F8 0%, #F5E6D3 50%, #E8F4F8 100%);
+            color: #4A4A4A;
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Menu */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            background-color: white;
+            color: #4A4A4A;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-btn:hover {
+            background-color: #F5E6D3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-btn.active {
+            border-color: #F4A460;
+            background-color: #FFE4B5;
+            box-shadow: 0 6px 15px rgba(244, 164, 96, 0.3);
+        }
+
+        /* Capibara theme */
+        body.capibara {
+            --primary-color: #8B6F47;
+            --secondary-color: #F4A460;
+            --bg-gradient: linear-gradient(135deg, #E8F4F8 0%, #F5E6D3 50%, #E8F4F8 100%);
+        }
+
+        /* Quokka theme */
+        body.quokka {
+            --primary-color: #8B7355;
+            --secondary-color: #E8D4B8;
+            --bg-gradient: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 50%, #FFF8E7 100%);
+            background: var(--bg-gradient);
+        }
+
+        /* Panda Rojo theme */
+        body.panda-rojo {
+            --primary-color: #C85A3A;
+            --secondary-color: #E8915F;
+            --bg-gradient: linear-gradient(135deg, #F5E6D3 0%, #FFE4B5 50%, #F5E6D3 100%);
+            background: var(--bg-gradient);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes leafSway {
+            0%, 100% {
+                transform: rotate(-5deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: rotate(5deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Breathing animation for all animals */
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Capibara orange bounce */
+        @keyframes orangeBounce {
+            0%, 100% {
+                transform: rotate(-8deg);
+            }
+            50% {
+                transform: rotate(8deg);
+            }
+        }
+
+        /* Quokka ear twitch */
+        @keyframes earTwitch {
+            0% {
+                transform: rotate(0deg);
+            }
+            10% {
+                transform: rotate(-15deg);
+            }
+            20% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* Panda Rojo tail sway */
+        @keyframes tailSway {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-15deg);
+            }
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+
+        #capibara-svg {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        #quokka-svg {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        #panda-rojo-svg {
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        #orange-bounce {
+            transform-origin: center center;
+            animation: orangeBounce 2s ease-in-out infinite;
+        }
+
+        #left-ear, #right-ear {
+            transform-origin: center top;
+        }
+
+        #left-ear {
+            animation: earTwitch 6s ease-in-out infinite;
+        }
+
+        #right-ear {
+            animation: earTwitch 6s ease-in-out infinite 0.1s;
+        }
+
+        #tail {
+            transform-origin: 95px 85px;
+            animation: tailSway 2.5s ease-in-out infinite;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, #F5DEB3 0%, #FFE4B5 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: background 0.5s ease;
+        }
+
+        body.quokka header {
+            background: linear-gradient(135deg, #F5E6D3 0%, #FFF8E7 100%);
+        }
+
+        body.panda-rojo header {
+            background: linear-gradient(135deg, #E8915F 0%, #D4745F 100%);
+        }
+
+        .animated-svg {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            display: block;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #8B6F47;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            transition: color 0.5s ease;
+        }
+
+        body.quokka h1 {
+            color: #8B7355;
+        }
+
+        body.panda-rojo h1 {
+            color: #FFF;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #F4A460;
+            transition: border-color 0.5s ease, opacity 0.5s ease;
+        }
+
+        body.quokka .intro-section {
+            border-left-color: #E8D4B8;
+        }
+
+        body.panda-rojo .intro-section {
+            border-left-color: #E8915F;
+        }
+
+        .intro-section p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h2 {
+            color: #8B6F47;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            margin-top: 0;
+            transition: color 0.5s ease;
+        }
+
+        body.quokka h2 {
+            color: #8B7355;
+        }
+
+        body.panda-rojo h2 {
+            color: #C85A3A;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        .curiosities-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .curiosities-section h2 {
+            margin-bottom: 25px;
+        }
+
+        .curiosities-section ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .curiosities-section li {
+            background: linear-gradient(135deg, #F5DEB3 0%, #FFE4B5 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #F4A460;
+            color: #4A4A4A;
+            font-weight: 500;
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        body.quokka .curiosities-section li {
+            background: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 100%);
+            border-left-color: #E8D4B8;
+        }
+
+        body.panda-rojo .curiosities-section li {
+            background: linear-gradient(135deg, #FFE4B5 0%, #F5D4B8 100%);
+            border-left-color: #E8915F;
+        }
+
+        .leaf-svg {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            display: block;
+            animation: leafSway 3s ease-in-out infinite;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #A0C8E8 0%, #B5D4E8 100%);
+            border-radius: 15px;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: background 0.5s ease;
+        }
+
+        body.quokka footer {
+            background: linear-gradient(135deg, #D4B8A0 0%, #E8D4B8 100%);
+        }
+
+        body.panda-rojo footer {
+            background: linear-gradient(135deg, #C85A3A 0%, #D4745F 100%);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .grid-section {
+                grid-template-columns: 1fr;
+            }
+
+            .curiosities-section ul {
+                grid-template-columns: 1fr;
+            }
+
+            .animated-svg {
+                width: 120px;
+                height: 120px;
+            }
+
+            header {
+                padding: 30px 20px;
+                margin-bottom: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="capibara">
+    <div class="container">
+        <nav>
+            <button class="nav-btn active" onclick="switchAnimal('capibara')">🐹 Capibara</button>
+            <button class="nav-btn" onclick="switchAnimal('quokka')">😊 Quokka</button>
+            <button class="nav-btn" onclick="switchAnimal('panda-rojo')">🐼 Panda Rojo</button>
+        </nav>
+        <header>
+            <!-- Animated Animal SVG -->
+            <svg class="animated-svg" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                <!-- Capibara SVG (default) -->
+                <g id="capibara-svg">
+                    <!-- Body -->
+                    <ellipse cx="75" cy="85" rx="45" ry="30" fill="#A0826D"/>
+                    <!-- Head -->
+                    <ellipse cx="75" cy="55" rx="28" ry="22" fill="#A0826D"/>
+                    <!-- Left Ear -->
+                    <ellipse cx="55" cy="40" rx="7" ry="12" fill="#8B6F47"/>
+                    <!-- Right Ear -->
+                    <ellipse cx="95" cy="40" rx="7" ry="12" fill="#8B6F47"/>
+                    <!-- Rosy Cheeks (left) -->
+                    <ellipse cx="50" cy="58" rx="6" ry="4" fill="#E8B4C8" opacity="0.6"/>
+                    <!-- Rosy Cheeks (right) -->
+                    <ellipse cx="100" cy="58" rx="6" ry="4" fill="#E8B4C8" opacity="0.6"/>
+                    <!-- Left Eye -->
+                    <circle cx="65" cy="50" r="4" fill="#FFF"/>
+                    <circle cx="65" cy="50" r="2" fill="#000"/>
+                    <circle cx="66" cy="48" r="1.2" fill="#FFF" opacity="0.8"/>
+                    <!-- Right Eye -->
+                    <circle cx="85" cy="50" r="4" fill="#FFF"/>
+                    <circle cx="85" cy="50" r="2" fill="#000"/>
+                    <circle cx="86" cy="48" r="1.2" fill="#FFF" opacity="0.8"/>
+                    <!-- Nose -->
+                    <ellipse cx="75" cy="60" rx="4" ry="3" fill="#8B6F47"/>
+                    <!-- Mouth W shape -->
+                    <path d="M 70 65 Q 72 67 75 65 Q 78 67 80 65" stroke="#8B6F47" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <!-- Left Leg -->
+                    <ellipse cx="55" cy="110" rx="8" ry="18" fill="#A0826D"/>
+                    <!-- Right Leg -->
+                    <ellipse cx="95" cy="110" rx="8" ry="18" fill="#A0826D"/>
+                    <!-- Left Foot -->
+                    <ellipse cx="55" cy="130" rx="7" ry="6" fill="#8B6F47"/>
+                    <!-- Right Foot -->
+                    <ellipse cx="95" cy="130" rx="7" ry="6" fill="#8B6F47"/>
+                    <!-- Orange on head -->
+                    <g id="orange-bounce">
+                        <circle cx="75" cy="28" r="8" fill="#FF9D4D"/>
+                        <ellipse cx="78" cy="23" rx="3" ry="4" fill="#7CC576"/>
+                    </g>
+                </g>
+                <!-- Quokka SVG -->
+                <g id="quokka-svg" style="display:none;">
+                    <!-- Body -->
+                    <ellipse cx="75" cy="80" rx="35" ry="38" fill="#D4A574"/>
+                    <!-- Head -->
+                    <circle cx="75" cy="50" r="26" fill="#D4A574"/>
+                    <!-- Left Ear -->
+                    <g id="left-ear">
+                        <circle cx="55" cy="30" r="8" fill="#C49464"/>
+                        <circle cx="55" cy="32" r="4" fill="#E8D4B8"/>
+                    </g>
+                    <!-- Right Ear -->
+                    <g id="right-ear">
+                        <circle cx="95" cy="30" r="8" fill="#C49464"/>
+                        <circle cx="95" cy="32" r="4" fill="#E8D4B8"/>
+                    </g>
+                    <!-- Rosy Cheeks (left) -->
+                    <ellipse cx="48" cy="55" rx="7" ry="5" fill="#E8B4C8" opacity="0.7"/>
+                    <!-- Rosy Cheeks (right) -->
+                    <ellipse cx="102" cy="55" rx="7" ry="5" fill="#E8B4C8" opacity="0.7"/>
+                    <!-- Left Eye -->
+                    <circle cx="65" cy="48" r="5" fill="#FFF"/>
+                    <circle cx="65" cy="48" r="2.5" fill="#000"/>
+                    <circle cx="67" cy="46" r="1.5" fill="#FFF"/>
+                    <!-- Right Eye -->
+                    <circle cx="85" cy="48" r="5" fill="#FFF"/>
+                    <circle cx="85" cy="48" r="2.5" fill="#000"/>
+                    <circle cx="87" cy="46" r="1.5" fill="#FFF"/>
+                    <!-- Big Happy Smile -->
+                    <path d="M 65 60 Q 75 70 85 60" stroke="#8B7355" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <!-- Left Leg -->
+                    <ellipse cx="55" cy="110" rx="8" ry="15" fill="#C49464"/>
+                    <!-- Right Leg -->
+                    <ellipse cx="95" cy="110" rx="8" ry="15" fill="#C49464"/>
+                    <!-- Left Foot -->
+                    <ellipse cx="55" cy="128" rx="7" ry="5" fill="#A0826D"/>
+                    <!-- Right Foot -->
+                    <ellipse cx="95" cy="128" rx="7" ry="5" fill="#A0826D"/>
+                    <!-- Eucalyptus leaf near left leg -->
+                    <g transform="translate(40, 110) rotate(-30)">
+                        <ellipse cx="0" cy="0" rx="4" ry="8" fill="#7CC576"/>
+                        <path d="M 0 -8 Q 2 -4 0 0" stroke="#5A9F4A" stroke-width="0.5" fill="none"/>
+                    </g>
+                </g>
+                <!-- Panda Rojo SVG -->
+                <g id="panda-rojo-svg" style="display:none;">
+                    <!-- Tail -->
+                    <g id="tail">
+                        <ellipse cx="95" cy="100" rx="12" ry="35" fill="#C85A3A"/>
+                        <rect x="88" y="90" width="5" height="50" fill="#A83A1A" opacity="0.4"/>
+                        <rect x="97" y="95" width="5" height="45" fill="#8B2A0A" opacity="0.4"/>
+                    </g>
+                    <!-- Body -->
+                    <ellipse cx="75" cy="85" rx="40" ry="35" fill="#C85A3A"/>
+                    <!-- Head -->
+                    <ellipse cx="75" cy="55" rx="30" ry="28" fill="#C85A3A"/>
+                    <!-- Left Ear -->
+                    <circle cx="50" cy="32" r="10" fill="#8B3A1E"/>
+                    <!-- Right Ear -->
+                    <circle cx="100" cy="32" r="10" fill="#8B3A1E"/>
+                    <!-- White patch over left eye -->
+                    <ellipse cx="60" cy="50" rx="8" ry="10" fill="#FFF"/>
+                    <!-- White patch over right eye -->
+                    <ellipse cx="90" cy="50" rx="8" ry="10" fill="#FFF"/>
+                    <!-- Left white cheek patch -->
+                    <ellipse cx="50" cy="62" rx="6" ry="5" fill="#FFF"/>
+                    <!-- Right white cheek patch -->
+                    <ellipse cx="100" cy="62" rx="6" ry="5" fill="#FFF"/>
+                    <!-- Left Eye -->
+                    <circle cx="60" cy="50" r="5" fill="#000"/>
+                    <circle cx="61" cy="48" r="1.5" fill="#FFF" opacity="0.8"/>
+                    <!-- Right Eye -->
+                    <circle cx="90" cy="50" r="5" fill="#000"/>
+                    <circle cx="91" cy="48" r="1.5" fill="#FFF" opacity="0.8"/>
+                    <!-- Nose -->
+                    <ellipse cx="75" cy="62" rx="3" ry="2" fill="#000"/>
+                    <!-- Mouth -->
+                    <path d="M 75 62 Q 70 68 75 70 Q 80 68 75 62" stroke="#000" stroke-width="1" fill="#FFF" opacity="0.3"/>
+                    <!-- Left Leg -->
+                    <ellipse cx="55" cy="110" rx="10" ry="20" fill="#8B3A1E"/>
+                    <!-- Right Leg -->
+                    <ellipse cx="95" cy="110" rx="10" ry="20" fill="#8B3A1E"/>
+                    <!-- Left Foot -->
+                    <ellipse cx="55" cy="132" rx="8" ry="6" fill="#000"/>
+                    <!-- Right Foot -->
+                    <ellipse cx="95" cy="132" rx="8" ry="6" fill="#000"/>
+                </g>
+            </svg>
+            <h1 id="main-title">El Rey de la Calma: El Capibara</h1>
+        </header>
+
+        <section class="intro-section" id="intro-section">
+            <p>El capibara es el roedor más grande del mundo. Es un mamífero semiacuático altamente social que habita en las regiones densamente boscosas de América del Sur, cerca de cuerpos de agua. Su naturaleza tranquila y amistosa lo convierte en una de las criaturas más fascinantes del planeta.</p>
+        </section>
+
+        <div class="grid-section" id="grid-section">
+            <div class="card">
+                <h2 id="card1-title">🍃 Comida Favorita</h2>
+                <img id="card1-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhgLbMsmN8e5xdiuUkPylNLeMPrRy2UeVJo10RZ8PQLrggEpHUOih6ZMXPBFtUFPaUTum8jovHHd_GSqeGtZJWtxCqjTehPw-kgfgri_I&s=10" alt="Capibara comiendo vegetación">
+                <p id="card1-text">Son herbívoros. Se alimentan principalmente de pasto, plantas acuáticas, cortezas de árboles y frutas. Consumen aproximadamente 3.5 kilogramos de vegetación diariamente.</p>
+            </div>
+
+            <div class="card">
+                <h2 id="card2-title">😊 Actitud</h2>
+                <img id="card2-img" src="https://files.worldwildlife.org/wwfcmsprod/images/Capybara_2_Colombia/story_full_width/6fqwyt59ce_Medium_WW239177.jpg" alt="Capibara con su grupo">
+                <p id="card2-text">Son conocidos como los animales más amistosos del mundo. Tienen un temperamento extremadamente tranquilo, lo que les permite convivir pacíficamente con otras especies como aves, monos e incluso cocodrilos.</p>
+            </div>
+        </div>
+
+        <section class="curiosities-section" id="curiosities-section">
+            <h2>🌟 Datos Curiosos</h2>
+            <ul id="curiosities-list">
+                <li>¡Sus dientes nunca dejan de crecer!</li>
+                <li>Pueden dormir en el agua manteniendo solo la nariz afuera.</li>
+                <li>Son excelentes nadadores y pueden permanecer bajo el agua hasta 5 minutos.</li>
+                <li>Un grupo de capibaras puede tener entre 10 y 20 miembros.</li>
+            </ul>
+        </section>
+
+        <!-- Animated Leaf SVG -->
+        <svg class="leaf-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Leaf shape -->
+            <path d="M 50 10 Q 70 50 50 90 Q 30 50 50 10" fill="#9FDF9F" stroke="#6BB66B" stroke-width="1"/>
+            <!-- Leaf vein -->
+            <path d="M 50 10 Q 50 50 50 90" stroke="#6BB66B" stroke-width="1.5" fill="none"/>
+        </svg>
+
+        <footer>
+            <p id="footer-text">✨ Explorando la naturaleza tranquila de los capibaras - 2026 ✨</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animal data
+        const animals = {
+            capibara: {
+                title: "El Rey de la Calma: El Capibara",
+                intro: "El capibara es el roedor más grande del mundo. Es un mamífero semiacuático altamente social que habita en las regiones densamente boscosas de América del Sur, cerca de cuerpos de agua. Su naturaleza tranquila y amistosa lo convierte en una de las criaturas más fascinantes del planeta.",
+                card1Title: "🍃 Comida Favorita",
+                card1Text: "Son herbívoros. Se alimentan principalmente de pasto, plantas acuáticas, cortezas de árboles y frutas. Consumen aproximadamente 3.5 kilogramos de vegetación diariamente.",
+                card1Img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhgLbMsmN8e5xdiuUkPylNLeMPrRy2UeVJo10RZ8PQLrggEpHUOih6ZMXPBFtUFPaUTum8jovHHd_GSqeGtZJWtxCqjTehPw-kgfgri_I&s=10",
+                card2Title: "😊 Actitud",
+                card2Text: "Son conocidos como los animales más amistosos del mundo. Tienen un temperamento extremadamente tranquilo, lo que les permite convivir pacíficamente con otras especies como aves, monos e incluso cocodrilos.",
+                card2Img: "https://files.worldwildlife.org/wwfcmsprod/images/Capybara_2_Colombia/story_full_width/6fqwyt59ce_Medium_WW239177.jpg",
+                curiosities: [
+                    "¡Sus dientes nunca dejan de crecer!",
+                    "Pueden dormir en el agua manteniendo solo la nariz afuera.",
+                    "Son excelentes nadadores y pueden permanecer bajo el agua hasta 5 minutos.",
+                    "Un grupo de capibaras puede tener entre 10 y 20 miembros."
+                ],
+                footer: "✨ Explorando la naturaleza tranquila de los capibaras - 2026 ✨"
+            },
+            quokka: {
+                title: "El Animal Más Feliz: El Quokka",
+                intro: "El Quokka es el animal más feliz del mundo, conocido por su sonrisa permanente. Vive en Australia, en pequeñas islas con clima tropical. Es un marsupial pequeño y adorable que se alimenta de hojas y es extremadamente curioso. Su naturaleza inquisitiva y su apariencia amigable lo hacen irresistible.",
+                card1Title: "🍃 Comida Favorita",
+                card1Text: "Le encantan las hojas de acacia y otras plantas tropicales. Come principalmente durante la noche y es muy selectivo con su dieta. Consume vegetación fresca que encuentra en su hábitat natural.",
+                card1Img: "https://ultimasnoticias.com.ve/wp-content/uploads/2025/09/unn-2.png",
+                card2Title: "😊 Personalidad",
+                card2Text: "Es conocido por su sonrisa perpetua y su naturaleza curiosa. Son extremadamente amigables con los humanos y no muestran miedo. Suelen acercarse a los turistas para investigar, lo que los hace increíblemente adorables.",
+                card2Img: "https://as01.epimg.net/epik/imagenes/2017/03/01/portada/1488364857_544034_1488365547_noticia_normal_recorte1.jpg",
+                curiosities: [
+                    "Su sonrisa es causada por la forma de su boca, ¡no porque esté realmente sonriendo!",
+                    "Pesan entre 2 y 3 kilogramos, ¡más pequeños que un gato!",
+                    "Habitan principalmente en la isla de Rottnest, Australia.",
+                    "Su nombre viene de la lengua aborigen australiana y significa 'nativo de Rottnest'."
+                ],
+                footer: "✨ Descubriendo la felicidad del Quokka - 2026 ✨"
+            },
+            "panda-rojo": {
+                title: "El Acróbata de Montaña: El Panda Rojo",
+                intro: "El Panda Rojo es un acróbata experto que vive en los Himalayas, a grandes altitudes. A diferencia de su primo el oso panda, el Panda Rojo es carnívoro y se alimenta principalmente de bambú. Su cola larga y su pelaje rojizo lo hacen una criatura verdaderamente única y hermosa.",
+                card1Title: "🍃 Comida Favorita",
+                card1Text: "Se alimenta principalmente de bambú, aunque también consume frutas, insectos y pequeños vertebrados. Pasan hasta 13 horas al día comiendo para obtener suficiente energía. Son muy selectivos y buscan las partes más nutritivas del bambú.",
+                card1Img: "https://static.bainet.es/clip/14abf58f-86db-4d62-8d13-8de94823f6fd_source-aspect-ratio_1600w_0.jpg",
+                card2Title: "🤸 Habilidades",
+                card2Text: "Son acróbatas expertos con una flexibilidad extraordinaria. Pasan la mayor parte de su tiempo en los árboles, donde se sienten más seguro. Su cola actúa como un perfecto balanceador mientras se mueven ágilmente entre ramas.",
+                card2Img: "https://www.beonloop.com/wp-content/uploads/2024/11/panda-rojo-mordilla-net-pIXABAY02.webp",
+                curiosities: [
+                    "Su cola mide casi tanto como su cuerpo y es especial para el equilibrio.",
+                    "Tienen cinco dedos en cada pata, incluyendo un pulgar oponible.",
+                    "Son animales solitarios y territoriales, excepto durante el apareamiento.",
+                    "Están en peligro de extinción con menos de 10,000 individuos en la naturaleza."
+                ],
+                footer: "✨ Admirando la gracia del Panda Rojo en los Himalayas - 2026 ✨"
+            }
+        };
+
+        // Switch animal function
+        function switchAnimal(animal) {
+            const data = animals[animal];
+            
+            // Update body class and theme
+            document.body.className = animal;
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Add fade animation
+            const sections = document.querySelectorAll('header, .intro-section, .grid-section, .curiosities-section');
+            sections.forEach(section => {
+                section.classList.remove('fade-in');
+                void section.offsetWidth; // Trigger reflow
+                section.classList.add('fade-in');
+            });
+            
+            // Update content
+            document.getElementById('main-title').textContent = data.title;
+            document.getElementById('intro-section').querySelector('p').textContent = data.intro;
+            
+            document.getElementById('card1-title').textContent = data.card1Title;
+            document.getElementById('card1-text').textContent = data.card1Text;
+            document.getElementById('card1-img').src = data.card1Img;
+            
+            document.getElementById('card2-title').textContent = data.card2Title;
+            document.getElementById('card2-text').textContent = data.card2Text;
+            document.getElementById('card2-img').src = data.card2Img;
+            
+            // Update curiosities
+            const curiositiesList = document.getElementById('curiosities-list');
+            curiositiesList.innerHTML = '';
+            data.curiosities.forEach(curiosity => {
+                const li = document.createElement('li');
+                li.textContent = curiosity;
+                curiositiesList.appendChild(li);
+            });
+            
+            // Update SVGs
+            const svgs = document.querySelectorAll('#capibara-svg, #quokka-svg, #panda-rojo-svg');
+            svgs.forEach(svg => {
+                svg.style.display = 'none';
+            });
+            
+            if (animal === 'capibara') {
+                document.getElementById('capibara-svg').style.display = 'block';
+            } else if (animal === 'quokka') {
+                document.getElementById('quokka-svg').style.display = 'block';
+            } else if (animal === 'panda-rojo') {
+                document.getElementById('panda-rojo-svg').style.display = 'block';
+            }
+            
+            // Update footer
+            document.getElementById('footer-text').textContent = data.footer;
+        }
+    </script>
+</body>
+</html>
